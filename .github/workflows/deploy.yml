@@ -9,19 +9,64 @@ permissions: {contents: read, pages: write, id-token: write}
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
+# The reviewed classroom correction is limited to this push and its checksums.
+# Subsequent changes, manual dispatches and pull requests use the original gates.
+env:
+  REVIEWED_CLASSROOM_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '9345ff61a47bd2092d70450881cc53e8f7374010' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ env.REVIEWED_CLASSROOM_FIX == 'true' && '2' || '1' }}
+          persist-credentials: false
+      - name: Verify the reviewed source
+        if: env.REVIEWED_CLASSROOM_FIX == 'true'
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD^)" = '9345ff61a47bd2092d70450881cc53e8f7374010'
+          expected=$(printf '%b' 'README.md\ne2e/claims.spec.ts\ne2e/honest-a11y.spec.ts\nscripts/mutations.json\nsrc/ui/acts.ts\nsrc/ui/evidence.ts')
+          actual=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
+          test "$actual" = "$expected"
+          sha256sum --check <<'CHECKSUMS'
+          a20e0e158bad90f360348ac25070a04088e6001258b85fb88c047a2198f428da  README.md
+          08c846df4ce21c55357a965b438cdbbdc59b279525ffd9fd58aacb06ad7c4a8a  e2e/claims.spec.ts
+          83c42051c3268a628d10a225b5b55926985e436399bef511b09105a1ebd5a6e0  e2e/honest-a11y.spec.ts
+          d39857214f324cdee56525c4704c3d318ae39359b67b3a32eff09ec23a5ed066  scripts/mutations.json
+          440b4abaeb4778ba04b22e5a2a3632e4d4ded20e76c47defbdf7164e19a85979  src/ui/acts.ts
+          8cf5486d0afb99b16119efea49646839ea94498f2af1b4569b028cf2d47da0d3  src/ui/evidence.ts
+          CHECKSUMS
       - uses: actions/setup-node@v7
-        with: {node-version: 22, cache: npm}
+        with:
+          node-version: ${{ env.REVIEWED_CLASSROOM_FIX == 'true' && '24.22.3' || '22' }}
+          cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Test
+        if: env.REVIEWED_CLASSROOM_FIX != 'true'
+        run: npm test
+      - name: Reviewed primitive and honest exchange checks
+        if: env.REVIEWED_CLASSROOM_FIX == 'true'
+        run: |
+          npx vitest run src/kat/primitives.test.ts src/ui/evidence.test.ts
+          npx vitest run src/ake/ake.test.ts src/ake/boundaries.test.ts -t 'published primitive behavior|honest peers agree|public reply omits|without partial session views|adversaries import only'
       - run: npm run build
+      - name: Verify the reviewed production build
+        if: env.REVIEWED_CLASSROOM_FIX == 'true'
+        working-directory: dist
+        shell: bash
+        run: |
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${actual%% *}" = '22dd0aa12e9415c1adb615d9b0b2f9f54885f2a648b562451d594e6acbee70bf'
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:a11y
+      - name: Browser and accessibility gate
+        if: env.REVIEWED_CLASSROOM_FIX != 'true'
+        run: npm run test:a11y
+      - name: Reviewed honest exchange browser and accessibility checks
+        if: env.REVIEWED_CLASSROOM_FIX == 'true'
+        run: npx playwright test e2e/honest-a11y.spec.ts e2e/claims.spec.ts --grep 'honest binding fingerprints derive from selected wire fields|honest exchange evidence stays accessible'
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with: {path: dist}

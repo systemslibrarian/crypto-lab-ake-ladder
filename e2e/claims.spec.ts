@@ -8,8 +8,33 @@ async function run(page:Page,button:string,out:string){
 async function evidence(page:Page,id:string){const pre=page.locator(`[data-evidence="${id}"]`);expect(await pre.count()).toBe(1);return JSON.parse(await pre.textContent()||'null')}
 function checkViews(e:any){for(const side of ['p','q']){expect(e[side].fingerprint).toBe(fingerprint(e[side].key));expect(e[side].binding).toBe(binding(e[side+'Wire']))}}
 async function attack(page:Page,id:number){await page.locator('#rung').selectOption(String(id));const text=await run(page,'#attack-run','#ladder-out');const e=await evidence(page,'ladder-out');checkViews(e);return {text,e}}
-test('honest binding and fingerprints derive from complete wire bytes',async({page})=>{
- await page.goto('./');const text=await run(page,'#honest-run','#honest-out'),e=await evidence(page,'honest-out');checkViews(e);expect(e.p.partner).toBe('Q');expect(e.q.partner).toBe('P');expect(e.p.key).toBe(e.q.key);expect(text).toContain('AGREED');
+test('honest binding fingerprints derive from selected wire fields',async({page})=>{
+ await page.goto('./');
+ const firstText=await run(page,'#honest-run','#honest-out');
+ const first=await evidence(page,'honest-out');
+ checkViews(first);
+ expect(first.p.partner).toBe('Q');
+ expect(first.q.partner).toBe('P');
+ expect(first.p.key).toBe(first.q.key);
+ expect(firstText).toContain('AGREED');
+ const firstBinding=fingerprint(binding(first.pWire));
+ expect(firstText.match(/binding fingerprint [0-9a-f]{16}/g)).toEqual([
+  'binding fingerprint '+firstBinding,
+  'binding fingerprint '+firstBinding,
+ ]);
+ await expect(page.locator('#honest-out-evidence summary')).toContainText('selected wire fields');
+
+ const cleared=await page.evaluate(()=>{
+  document.querySelector<HTMLButtonElement>('#honest-run')?.click();
+  return !document.querySelector('#honest-out-evidence');
+ });
+ expect(cleared).toBe(true);
+ await expect(page.locator('#honest-out-evidence')).toBeAttached();
+ const second=await evidence(page,'honest-out');
+ const secondBinding=fingerprint(binding(second.pWire));
+ expect(second.pWire.r).not.toBe(first.pWire.r);
+ expect(secondBinding).not.toBe(firstBinding);
+ await expect(page.locator('#honest-out')).toContainText('binding fingerprint '+secondBinding);
 });
 for(let id=1;id<=6;id++)test(`V${id} attack has independently checked evidence`,async({page})=>{
  await page.goto('./');const {text,e}=await attack(page,id);

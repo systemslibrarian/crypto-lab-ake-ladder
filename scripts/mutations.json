@@ -74,7 +74,7 @@
     "file": "src/ake/binding.ts",
     "anchor": "bytes(p)",
     "replacement": "bytes('R'+p)",
-    "test": "honest binding and fingerprints derive from complete wire bytes"
+    "test": "honest binding fingerprints derive from selected wire fields"
   },
   {
     "name": "AKE1 leak takes the wrong key bytes",

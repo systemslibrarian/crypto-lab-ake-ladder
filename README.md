@@ -6,7 +6,7 @@ Implements Boneh–Shoup v0.6 AKE1 over ristretto255, Ed25519, HKDF-SHA-256 and 
 
 ## Exhibits
 
-1. Step the honest AKE1 certificate, signature, CCA encryption, identity check and channel binding.
+1. Step the honest AKE1 certificate, signature, CCA encryption, identity check and channel binding. The display shows a short SHA-256 fingerprint of each binding. The verdict checks the full keys and bindings, and the educator view exposes selected wire fields used in the binding calculation.
 2. Remove one of six protocol protections; compare both parties’ actual session-key fingerprints and partner identities, then restore the field and see the same attacker procedure rejected.
 3. Record AKE1 and AKE2eg AES-GCM messages and leak a long-term key; contrast with a leak of ephemeral α.
 4. Compare AKE2eg’s clear certificates with AKE4eg’s encrypted certificates; try a fake responder.
