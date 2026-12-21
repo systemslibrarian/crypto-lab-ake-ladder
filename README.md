@@ -85,3 +85,16 @@ Expandable educator inspectors include session keys and full bytes for verificat
 Counts: `npx vitest list --json` enumerates declarations in this Vitest version; `npm test` reports the executed cases after expanding the parameter rows. `npx playwright test --list` lists 17 browser tests. `scripts/mutations.json` has 17 entries. No tests are skipped.
 
 Mutation restoration hashes the JavaScript files listed by each fresh Vite build manifest. Unreferenced files left by browser artifact collection are excluded; baseline, mutant and restored builds still have to satisfy every assertion and hash check.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Authenticated key-exchange chapter.** Dan Boneh, Victor Shoup. A Graduate Course in Applied Cryptography. Version 0.6, January 2023, Chapter 21. [Author-hosted book](https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf). The chapter named by the lab as its protocol construction source.
+- **ristretto255 group.** H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. [doi:10.17487/RFC9496](https://doi.org/10.17487/RFC9496). The prime-order group specification used by the key-agreement examples.
+- **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference used for authenticated protocol messages.
+- **HKDF derivation.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The KDF specification for the protocol key schedule.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
