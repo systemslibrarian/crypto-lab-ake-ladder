@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:09:45.674615+00:00",
+  "checkedUtc": "2026-12-22T02:53:06.012801+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -58,6 +58,24 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc5869",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
       "note": null
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "Morris J. Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "catalogId": "CL11469",
+      "checkedUtc": "2026-12-22T02:53:06.012769+00:00",
+      "catalogRowAtCheck": 35035,
+      "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
     }
   ],
   "otherReferences": [
@@ -81,5 +99,44 @@
       "catalogIdentityStatus": "Unresolved after a bounded exact-title lookup; no catalog ID assigned.",
       "officialMetadataSource": "https://toc.cryptobook.us/"
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:53:06.012797+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.17487/RFC9496",
+        "catalogId": "CL18998",
+        "catalogRowAtCheck": 44031,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "The prime-order group specification used by the key-agreement examples."
+      },
+      {
+        "doi": "10.17487/RFC8032",
+        "catalogId": "CL18623",
+        "catalogRowAtCheck": 43656,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "The signature-function reference used for authenticated protocol messages."
+      },
+      {
+        "doi": "10.17487/RFC5869",
+        "catalogId": "CL18604",
+        "catalogRowAtCheck": 43637,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "The KDF specification for the protocol key schedule."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only.",
+        "selectionReason": "Specifies AES-GCM, used for authenticated encryption in the AKE1 teaching channel. The authenticated key-exchange protocol separately defines identities, transcript bindings and key derivation."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four relevant Master Catalog DOI readings for commitment and authenticated-channel components and the threshold-signature learning path. Original construction papers and normative specifications selected for a named layer; comparison sources do not certify custom lab compositions."
 }

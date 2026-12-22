@@ -94,6 +94,7 @@ Mutation restoration hashes the JavaScript files listed by each fresh Vite build
 - **ristretto255 group.** H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. [doi:10.17487/RFC9496](https://doi.org/10.17487/RFC9496). The prime-order group specification used by the key-agreement examples.
 - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference used for authenticated protocol messages.
 - **HKDF derivation.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The KDF specification for the protocol key schedule.
+- **GCM authenticated-encryption construction.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Specifies AES-GCM, used for authenticated encryption in the AKE1 teaching channel. The authenticated key-exchange protocol separately defines identities, transcript bindings and key derivation.
 
 <!-- END GENERATED FURTHER READING -->
 
