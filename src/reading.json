@@ -11,20 +11,20 @@
     "note": "The chapter named by the lab as its protocol construction source."
   },
   {
-    "label": "Signed Diffie-Hellman with forward secrecy (STS)",
+    "label": "Authenticated key exchange and the STS protocol",
     "citation": "Whitfield Diffie, Paul C. van Oorschot, Michael J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), 1992, pp. 107-125.",
     "doi": "10.1007/bf00124891",
     "catalogId": "CL15540",
     "checkedUtc": "2026-12-23",
-    "note": "Presents the Station-to-Station protocol, a Diffie-Hellman exchange authenticated with signatures, and the forward-secrecy property that a later leak of a long-term key leaves past session keys hidden: the property AKE1 lacks and AKE2eg keeps in Exhibit 3."
+    "note": "An early paper on authentication and authenticated key exchange, the problem every exhibit of this lab works on, and the source of the Station-to-Station (STS) protocol, which the lab's Boundaries and sources section lists as outside its scope."
   },
   {
-    "label": "Man-in-the-middle attack on Needham-Schroeder",
+    "label": "Breaking and fixing Needham-Schroeder",
     "citation": "Gavin Lowe. Breaking and fixing the Needham-Schroeder public-key protocol using FDR. Tools and Algorithms for the Construction and Analysis of Systems (TACAS), 1996, pp. 147-166.",
     "doi": "10.1007/3-540-61042-1_43",
     "catalogId": "CL18611",
     "checkedUtc": "2026-12-23",
-    "note": "Finds, with a model checker, an attack in which an intruder runs the Needham-Schroeder public-key protocol with one party while posing as that party to another, and fixes it by naming the responder inside its encrypted reply: the identity that V5 replaces with r in Exhibit 2."
+    "note": "Uses the FDR checker to find an attack on the Needham-Schroeder public-key protocol and to check a repaired version, the break-then-restore pattern that Exhibit 2 follows for each removed field."
   },
   {
     "label": "Unknown key-share attack",
@@ -35,12 +35,12 @@
     "note": "Shows an unknown key-share attack on basic MQV and draws two lessons that the ladder of Exhibit 2 repeats: a small change to a protocol can alter its security, and an analysis must consider interactions with all parties, such as the corrupt registered R of V3."
   },
   {
-    "label": "Identity misbinding and identity protection (SIGMA)",
+    "label": "SIGn-and-MAc authenticated Diffie-Hellman (SIGMA)",
     "citation": "Hugo Krawczyk. SIGMA: The 'SIGn-and-MAc' approach to authenticated Diffie-Hellman and its use in the IKE protocols. Advances in Cryptology (CRYPTO 2003), 2003, pp. 400-425.",
     "doi": "10.1007/978-3-540-45146-4_24",
     "catalogId": "CL13277",
     "checkedUtc": "2026-12-23",
-    "note": "Explains why signing only the Diffie-Hellman values permits an identity-misbinding attack, binds each identity with a MAC under a key derived from the exchange, and gives variants that hide identities from a passive observer: the misbinding of Exhibit 2 and the encrypted certificates of Exhibit 4."
+    "note": "Presents the SIGMA approach, which authenticates a Diffie-Hellman exchange by combining signatures with MACs, and its use in the IKE protocols: a deployed relative of the signed Diffie-Hellman exchanges AKE2eg and AKE4eg in Exhibits 3 and 4."
   },
   {
     "label": "ristretto255 group",
