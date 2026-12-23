@@ -35,10 +35,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-[Protocol Checker](https://github.com/systemslibrarian/crypto-lab-protocol-checker) · [DH MITM](https://github.com/systemslibrarian/crypto-lab-diffie-hellman-mitm) · [TLS Handshake](https://github.com/systemslibrarian/crypto-lab-tls-handshake) · [Noise Pipe](https://github.com/systemslibrarian/crypto-lab-noise-pipe) · [Protocol Compose](https://github.com/systemslibrarian/crypto-lab-protocol-compose)
-
 ## Build & Verify
 
 ```sh
@@ -90,7 +86,13 @@ Mutation restoration hashes the JavaScript files listed by each fresh Vite build
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Authenticated key-exchange chapter.** Dan Boneh, Victor Shoup. A Graduate Course in Applied Cryptography. Version 0.6, January 2023, Chapter 21. [Author-hosted book](https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf). The chapter named by the lab as its protocol construction source.
+- **Signed Diffie-Hellman with forward secrecy (STS).** Whitfield Diffie, Paul C. van Oorschot, Michael J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), 1992, pp. 107-125. [doi:10.1007/bf00124891](https://doi.org/10.1007/bf00124891). Presents the Station-to-Station protocol, a Diffie-Hellman exchange authenticated with signatures, and the forward-secrecy property that a later leak of a long-term key leaves past session keys hidden: the property AKE1 lacks and AKE2eg keeps in Exhibit 3.
+- **Man-in-the-middle attack on Needham-Schroeder.** Gavin Lowe. Breaking and fixing the Needham-Schroeder public-key protocol using FDR. Tools and Algorithms for the Construction and Analysis of Systems (TACAS), 1996, pp. 147-166. [doi:10.1007/3-540-61042-1_43](https://doi.org/10.1007/3-540-61042-1_43). Finds, with a model checker, an attack in which an intruder runs the Needham-Schroeder public-key protocol with one party while posing as that party to another, and fixes it by naming the responder inside its encrypted reply: the identity that V5 replaces with r in Exhibit 2.
+- **Unknown key-share attack.** Burton S. Kaliski. An unknown key-share attack on the MQV key agreement protocol. ACM Transactions on Information and System Security 4(3), 2001, pp. 275-288. [doi:10.1145/501978.501981](https://doi.org/10.1145/501978.501981). Shows an unknown key-share attack on basic MQV and draws two lessons that the ladder of Exhibit 2 repeats: a small change to a protocol can alter its security, and an analysis must consider interactions with all parties, such as the corrupt registered R of V3.
+- **Identity misbinding and identity protection (SIGMA).** Hugo Krawczyk. SIGMA: The 'SIGn-and-MAc' approach to authenticated Diffie-Hellman and its use in the IKE protocols. Advances in Cryptology (CRYPTO 2003), 2003, pp. 400-425. [doi:10.1007/978-3-540-45146-4_24](https://doi.org/10.1007/978-3-540-45146-4_24). Explains why signing only the Diffie-Hellman values permits an identity-misbinding attack, binds each identity with a MAC under a key derived from the exchange, and gives variants that hide identities from a passive observer: the misbinding of Exhibit 2 and the encrypted certificates of Exhibit 4.
 - **ristretto255 group.** H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. [doi:10.17487/RFC9496](https://doi.org/10.17487/RFC9496). The prime-order group specification used by the key-agreement examples.
 - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference used for authenticated protocol messages.
 - **HKDF derivation.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The KDF specification for the protocol key schedule.
@@ -99,3 +101,15 @@ Mutation restoration hashes the JavaScript files listed by each fresh Vite build
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+- [Protocol Checker](https://systemslibrarian.github.io/crypto-lab-protocol-checker/)
+- [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/)
+
+<!-- END GENERATED RELATED DEMOS -->

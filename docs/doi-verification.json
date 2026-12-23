@@ -76,6 +76,76 @@
       "checkedUtc": "2026-12-22T02:53:06.012769+00:00",
       "catalogRowAtCheck": 35035,
       "catalogIdentityStatus": "Exact DOI and title matched to the current Master Catalog on 2026-12-22. Bibliographic identity only."
+    },
+    {
+      "doi": "10.1007/bf00124891",
+      "title": "Authentication and authenticated key exchanges",
+      "authors": [
+        "Whitfield Diffie",
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1992,
+      "venue": "Designs, Codes and Cryptography",
+      "publisher": "Springer Nature",
+      "volume": "2",
+      "issue": "2",
+      "pages": "107-125",
+      "officialSource": "https://doi.org/10.1007/bf00124891",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf00124891",
+      "catalogId": "CL15540",
+      "citation": "Whitfield Diffie, Paul C. van Oorschot, Michael J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), 1992, pp. 107-125.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-61042-1_43",
+      "title": "Breaking and fixing the Needham-Schroeder Public-Key Protocol using FDR",
+      "authors": [
+        "Gavin Lowe"
+      ],
+      "year": 1996,
+      "venue": "Tools and Algorithms for the Construction and Analysis of Systems (TACAS 1996)",
+      "publisher": "Springer Science+Business Media",
+      "pages": "147-166",
+      "officialSource": "https://doi.org/10.1007/3-540-61042-1_43",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-61042-1_43",
+      "catalogId": "CL18611",
+      "citation": "Gavin Lowe. Breaking and fixing the Needham-Schroeder public-key protocol using FDR. Tools and Algorithms for the Construction and Analysis of Systems (TACAS), 1996, pp. 147-166.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1145/501978.501981",
+      "title": "An unknown key-share attack on the MQV key agreement protocol",
+      "authors": [
+        "Burton S. Kaliski"
+      ],
+      "year": 2001,
+      "venue": "ACM Transactions on Information and System Security",
+      "publisher": "Association for Computing Machinery",
+      "volume": "4",
+      "issue": "3",
+      "pages": "275-288",
+      "officialSource": "https://doi.org/10.1145/501978.501981",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/501978.501981",
+      "catalogId": "CL11159",
+      "citation": "Burton S. Kaliski. An unknown key-share attack on the MQV key agreement protocol. ACM Transactions on Information and System Security 4(3), 2001, pp. 275-288.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/978-3-540-45146-4_24",
+      "title": "SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols",
+      "authors": [
+        "Hugo Krawczyk"
+      ],
+      "year": 2003,
+      "venue": "Advances in Cryptology - CRYPTO 2003",
+      "publisher": "Springer Science+Business Media",
+      "pages": "400-425",
+      "officialSource": "https://doi.org/10.1007/978-3-540-45146-4_24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_24",
+      "catalogId": "CL13277",
+      "citation": "Hugo Krawczyk. SIGMA: The 'SIGn-and-MAc' approach to authenticated Diffie-Hellman and its use in the IKE protocols. Advances in Cryptology (CRYPTO 2003), 2003, pp. 400-425.",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "otherReferences": [

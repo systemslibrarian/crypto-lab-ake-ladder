@@ -140,17 +140,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Authenticated key-exchange chapter.</strong> Dan Boneh, Victor Shoup. A Graduate Course in Applied Cryptography. Version 0.6, January 2023, Chapter 21. <a href="https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf" target="_blank" rel="noopener noreferrer">Author-hosted book</a>. The chapter named by the lab as its protocol construction source.</li>
-      <li role="listitem"><strong>ristretto255 group.</strong> H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9496" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9496</a>. The prime-order group specification used by the key-agreement examples.</li>
-      <li role="listitem"><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The signature-function reference used for authenticated protocol messages.</li>
-      <li role="listitem"><strong>HKDF derivation.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The KDF specification for the protocol key schedule.</li>
-      <li role="listitem"><strong>GCM authenticated-encryption construction.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Specifies AES-GCM, used for authenticated encryption in the AKE1 teaching channel. The authenticated key-exchange protocol separately defines identities, transcript bindings and key derivation.</li>
+      <li><strong>Authenticated key-exchange chapter.</strong> Dan Boneh, Victor Shoup. A Graduate Course in Applied Cryptography. Version 0.6, January 2023, Chapter 21. <a href="https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf" target="_blank" rel="noopener noreferrer">Author-hosted book</a>. The chapter named by the lab as its protocol construction source.</li>
+      <li><strong>Signed Diffie-Hellman with forward secrecy (STS).</strong> Whitfield Diffie, Paul C. van Oorschot, Michael J. Wiener. Authentication and authenticated key exchanges. Designs, Codes and Cryptography 2(2), 1992, pp. 107-125. <a href="https://doi.org/10.1007/bf00124891" target="_blank" rel="noopener noreferrer">doi:10.1007/bf00124891</a>. Presents the Station-to-Station protocol, a Diffie-Hellman exchange authenticated with signatures, and the forward-secrecy property that a later leak of a long-term key leaves past session keys hidden: the property AKE1 lacks and AKE2eg keeps in Exhibit 3.</li>
+      <li><strong>Man-in-the-middle attack on Needham-Schroeder.</strong> Gavin Lowe. Breaking and fixing the Needham-Schroeder public-key protocol using FDR. Tools and Algorithms for the Construction and Analysis of Systems (TACAS), 1996, pp. 147-166. <a href="https://doi.org/10.1007/3-540-61042-1_43" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-61042-1_43</a>. Finds, with a model checker, an attack in which an intruder runs the Needham-Schroeder public-key protocol with one party while posing as that party to another, and fixes it by naming the responder inside its encrypted reply: the identity that V5 replaces with r in Exhibit 2.</li>
+      <li><strong>Unknown key-share attack.</strong> Burton S. Kaliski. An unknown key-share attack on the MQV key agreement protocol. ACM Transactions on Information and System Security 4(3), 2001, pp. 275-288. <a href="https://doi.org/10.1145/501978.501981" target="_blank" rel="noopener noreferrer">doi:10.1145/501978.501981</a>. Shows an unknown key-share attack on basic MQV and draws two lessons that the ladder of Exhibit 2 repeats: a small change to a protocol can alter its security, and an analysis must consider interactions with all parties, such as the corrupt registered R of V3.</li>
+      <li><strong>Identity misbinding and identity protection (SIGMA).</strong> Hugo Krawczyk. SIGMA: The &#39;SIGn-and-MAc&#39; approach to authenticated Diffie-Hellman and its use in the IKE protocols. Advances in Cryptology (CRYPTO 2003), 2003, pp. 400-425. <a href="https://doi.org/10.1007/978-3-540-45146-4_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-45146-4_24</a>. Explains why signing only the Diffie-Hellman values permits an identity-misbinding attack, binds each identity with a MAC under a key derived from the exchange, and gives variants that hide identities from a passive observer: the misbinding of Exhibit 2 and the encrypted certificates of Exhibit 4.</li>
+      <li><strong>ristretto255 group.</strong> H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9496" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9496</a>. The prime-order group specification used by the key-agreement examples.</li>
+      <li><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The signature-function reference used for authenticated protocol messages.</li>
+      <li><strong>HKDF derivation.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The KDF specification for the protocol key schedule.</li>
+      <li><strong>GCM authenticated-encryption construction.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Specifies AES-GCM, used for authenticated encryption in the AKE1 teaching channel. The authenticated key-exchange protocol separately defines identities, transcript bindings and key derivation.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/">DH MITM</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/">TLS Handshake</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">Noise Pipe</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-protocol-checker/">Protocol Checker</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-protocol-compose/">Protocol Compose</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
 <script type="module" src="/src/main.ts"></script>
