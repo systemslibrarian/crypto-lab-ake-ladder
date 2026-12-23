@@ -129,11 +129,21 @@
   })();
 </script>
 
+<div class="page-column">
 <main id="app" tabindex="-1">
 <header class="cl-hero" role="group">
   <div class="cl-hero-main"><h1 class="cl-hero-title">AKE Ladder</h1><p class="cl-hero-sub">Authenticated key exchange · Boneh–Shoup ch. 21</p><p class="cl-hero-desc">Build authenticated key exchange and remove fields to see how replay, key exposure, and partner confusion arise.</p></div>
   <aside class="cl-hero-why" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p class="cl-hero-why-text">A shared key alone does not tell each party who holds it. Protocol fields bind the key to identities and a fresh session.</p></aside>
 </header>
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Build the authenticated exchange</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Remove one field, run its attack</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Leak a long-term key later</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Hide identities on the wire</a></li>
+    <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Could Q have made this alone?</a></li>
+  </ol>
+</nav>
 <div id="exhibit"></div>
 </main>
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -170,6 +180,9 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+<footer class="scripture-footer">
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+</footer>
+</div>
 <script type="module" src="/src/main.ts"></script>
 </body></html>

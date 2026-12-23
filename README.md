@@ -58,12 +58,6 @@ All runs are local to the browser. Work figures shown in the page are either act
 - [RFC 8032 Ed25519](https://www.rfc-editor.org/rfc/rfc8032)
 - [RFC 5869 HKDF](https://www.rfc-editor.org/rfc/rfc5869)
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Deviations from the brief
 
 - The mutation runner uses structured Playwright reports, rejects timeouts, browser/setup failures and retries, requires the exact owning assertion, and reruns the restored test. Retaining the former text-search runner would incorrectly count infrastructure failures as kills. This intentional exception to the runner freeze matches Hash Hunt's hardened runner.
@@ -113,3 +107,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Protocol Compose](https://systemslibrarian.github.io/crypto-lab-protocol-compose/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
