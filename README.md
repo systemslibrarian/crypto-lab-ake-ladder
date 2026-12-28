@@ -11,6 +11,30 @@ Implements Boneh–Shoup v0.6 AKE1 over ristretto255, Ed25519, HKDF-SHA-256 and 
 3. Record AKE1 and AKE2eg AES-GCM messages and leak a long-term key; contrast with a leak of ephemeral α.
 4. Compare AKE2eg’s clear certificates with AKE4eg’s encrypted certificates; try a fake responder.
 5. Check genuine and Q-fabricated AKE5 transcripts with the same group-key consistency equations.
+6. Challenge: write a Python program that predicts how attacks on weakened versions of AKE1 end.
+
+## Challenge: Which Attack Lands?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-ake-ladder/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| eight weakened versions of AKE1 (what Q signs, what c holds and which cipher is used) and one attack on each, step by step | a list of eight texts: `"rejected"`, `"same key"` or `"different keys"` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then runs every exchange with the P, Q and certificate authority of this page, changes the messages in the network, and lets P check the reply.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It repeats the checks of P in order and then asks whose key is inside c. |
+| The starter, which answers `"rejected"` for everything | none | In every game each of the three endings appears at least twice. |
+| A program that expects different keys whenever the names differ | none | In every game P and Q share one key although a name is wrong. |
+| The best guess without the facts | 1 in 2,940 | The answers are drawn first, and the 2,940 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. Exhibit 2 removes one protection at a time and runs the attack that fits. The game takes the same protections and steps apart and mixes them, so an attack may miss.
+
+The rules of the game are in `src/challenge/which-attack-lands.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `ake-ladder-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -46,6 +70,13 @@ npm run test:mutations
 ```
 
 The unit tests cover the six live variations and their restored failures, honest binding, primitive known answers, and AKE2eg/AKE4eg/AKE5 exchanges. No published AKE1–AKE5 end-to-end test vectors exist. The replayable mutation harness contains 17 concrete source patches (13 verdict paths and the original four definition regressions). Each run first passes its named baseline test, requires a non-empty diff, a successful build and changed JavaScript bundle hash, then requires the owning test to fail and restores the original hash. The Playwright suite contains 15 claims tests and two accessibility state drives (1280px and 320px). It scans reachable desktop and mobile states for WCAG 2.1 A/AA issues and independently rederives displayed claims. GitHub Actions runs unit tests, production build and browser gate before deploying; it also gates Dependabot pull requests, groups minor/patch npm updates and dispatches a deploy after an automated merge.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Performance
 

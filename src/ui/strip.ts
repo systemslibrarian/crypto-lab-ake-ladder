@@ -1,4 +1,4 @@
-// The exhibit strip in index.html links to the five exhibit sections that acts.ts draws.
+// The exhibit strip in index.html links to the five exhibit sections that acts.ts draws, and to the Challenge.
 // It marks the link of the exhibit being read with aria-current (the accent underline), and
 // follows a strip link that opened the page before the exhibits existed.
 const cells = [...document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item')]

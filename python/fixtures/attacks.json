@@ -1,0 +1,15 @@
+{
+ "about": "Attacks with endings worked out by hand from the checks of AKE1 in Boneh and Shoup, A Graduate Course in Applied Cryptography, version 0.6, sections 21.2 and 21.2.1. The page and the kit both have to reproduce them.",
+ "cases": [
+  {"why": "V1 of the page: c is not signed, so the attacker's own c passes under Q's signature.", "case": {"signed": ["r", "idP"], "encrypted": ["k", "idQ"], "cipher": "AES-GCM", "attack": ["new_c"]}, "answer": "different keys"},
+  {"why": "V2: r is not signed, so the recorded reply passes in a new session.", "case": {"signed": ["c", "idP"], "encrypted": ["k", "idQ"], "cipher": "AES-GCM", "attack": ["replay"]}, "answer": "same key"},
+  {"why": "V3: idP is not signed, so P does not notice that Q answered R.", "case": {"signed": ["r", "c"], "encrypted": ["k", "idQ"], "cipher": "AES-GCM", "attack": ["show_R_to_Q"]}, "answer": "same key"},
+  {"why": "V4: no name inside c, so R can sign the recorded c for the new session.", "case": {"signed": ["r", "c", "idP"], "encrypted": ["k"], "cipher": "AES-GCM", "attack": ["replay", "sign_as_R"]}, "answer": "same key"},
+  {"why": "V5: r inside c does not say who made c, so R can sign it.", "case": {"signed": ["r", "c", "idP"], "encrypted": ["k", "r"], "cipher": "AES-GCM", "attack": ["sign_as_R"]}, "answer": "same key"},
+  {"why": "V6: CTR has no tag, so the attacker turns the name Q inside c into R and signs as R.", "case": {"signed": ["r", "c", "idP"], "encrypted": ["k", "idQ"], "cipher": "AES-CTR", "attack": ["replay", "flip_idQ", "sign_as_R"]}, "answer": "same key"},
+  {"why": "The protocol V5 against a replay: r inside c is the r of the earlier session.", "case": {"signed": ["r", "c", "idP"], "encrypted": ["k", "r"], "cipher": "AES-GCM", "attack": ["replay", "sign_as_R"]}, "answer": "rejected"},
+  {"why": "The attack of V6 against AES-GCM: the tag shows the change, although r is not signed.", "case": {"signed": ["c", "idP"], "encrypted": ["k", "idQ"], "cipher": "AES-GCM", "attack": ["replay", "flip_idQ", "sign_as_R"]}, "answer": "rejected"},
+  {"why": "c is not signed, but Q signed the name R, and P puts its own name there.", "case": {"signed": ["r", "idP"], "encrypted": ["k", "idQ"], "cipher": "AES-GCM", "attack": ["show_R_to_Q", "new_c"]}, "answer": "rejected"},
+  {"why": "R signs a c that holds the name Q.", "case": {"signed": ["c", "idP"], "encrypted": ["k", "idQ"], "cipher": "AES-GCM", "attack": ["sign_as_R"]}, "answer": "rejected"}
+ ]
+}

@@ -4,3 +4,4 @@ test-results/
 playwright-report/
 chat.md
 mutation-results.json
+__pycache__/
