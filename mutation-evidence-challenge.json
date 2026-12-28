@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:25:45.499Z",
+  "recordedAt": "2026-12-28T15:42:41.555Z",
   "testFile": "src/challenge",
   "sourceSha256": "81888d92a9b86a91c5d6ce9b67d3a7c46cbde291655601e9826fc7ca65bc6395",
-  "baselineArtifactSha256": "6835ff581fafa2c748a1522498145d8b0bcff4c27a537f5f57415d63c0ec5ec9",
-  "restoredArtifactSha256": "6835ff581fafa2c748a1522498145d8b0bcff4c27a537f5f57415d63c0ec5ec9",
+  "baselineArtifactSha256": "75625c8e365edec2375661901a797d72fd901ba9e7a14d02b9023a8a6ea843fb",
+  "restoredArtifactSha256": "75625c8e365edec2375661901a797d72fd901ba9e7a14d02b9023a8a6ea843fb",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "8cf3456f9eb916bc2afb0342ec83fabda4322be4d1f69dd9b179e3e8fc0ec875",
+      "artifactSha256": "79d71f2ed870535654da7b154330ce822ed44e04dcea2438104bb490d294fc91",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/which-attack-lands.ts",
-      "artifactSha256": "80a147674a227f8bb4585e27d6910affb02066bcaa081c765cbddd58766189cf",
+      "artifactSha256": "13fb79bd24e3d8a68e0a8908e9b87ccbfcc5f24a07d1dbc302986bff9cd639c2",
       "failedTest": "is won in fresh games by the checks of P, and never by a rule that reads keys from names"
     },
     {
       "name": "the replay goes to the old session",
       "file": "src/challenge/which-attack-lands.ts",
-      "artifactSha256": "ea7ea15006350465b929ad45ead9ca2afe6324e8a5cc61f45ecb9019c5b29f08",
+      "artifactSha256": "74b26aeac5c8a60046a1c56af619bbab83a87f24a5cb401a431dd2021b22b5f8",
       "failedTest": "reproduces every attack that was worked out by hand, with the real exchange"
     },
     {
       "name": "the comparison of the keys is turned round",
       "file": "src/challenge/which-attack-lands.ts",
-      "artifactSha256": "2fb920a1922e55606e8592a76da715d118551cb4fa7b53f0d34f1647f60d93ad",
+      "artifactSha256": "dcfafa2c0797c110c2ac76421fdfb7da79ee4eaed35377e9e84edbe64fb80e9f",
       "failedTest": "reproduces every attack that was worked out by hand, with the real exchange"
     },
     {
       "name": "R signs the old nonce",
       "file": "src/challenge/which-attack-lands.ts",
-      "artifactSha256": "2234c2596558b8a4fc1580e617bf96940a722ec6bf5f87b41825a941983e0961",
+      "artifactSha256": "1ef6e48c8caaf46f446b220dd8974615ff37b27c6182a65d80e0c2f560cf654f",
       "failedTest": "reproduces every attack that was worked out by hand, with the real exchange"
     }
   ],

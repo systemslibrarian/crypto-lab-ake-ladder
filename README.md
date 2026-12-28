@@ -103,7 +103,7 @@ Expandable educator inspectors include session keys and full bytes for verificat
 
 `src/kat/vectors.json` was extracted from primary texts, not recalled values: RFC 9496 A.1 (16) and A.2 (29); RFC 8032 §7.1 TEST 1, TEST 2, TEST 1024; RFC 5869 A.1/A.2; NIST SP 800-38A F.5.1's four blocks; NIST AES-GCM AES256 Example 2. The file records SHA-256 digests of the downloaded source files. URLs: [RFC 9496](https://www.rfc-editor.org/rfc/rfc9496.txt), [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.txt), [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.txt), [SP 800-38A](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf).
 
-Counts: `npx vitest list --json` enumerates declarations in this Vitest version; `npm test` reports the executed cases after expanding the parameter rows. `npx playwright test --list` lists 17 browser tests. `scripts/mutations.json` has 17 entries. No tests are skipped.
+Counts: `npx vitest list --json` enumerates declarations in this Vitest version; `npm test` reports the executed cases after expanding the parameter rows. `npx playwright test --list` lists 32 browser tests: 15 claims tests, two accessibility state drives, two scans of the honest exchange and the 13 Challenge tests. `scripts/mutations.json` has 17 entries. No tests are skipped.
 
 Mutation restoration hashes the JavaScript files listed by each fresh Vite build manifest. Unreferenced files left by browser artifact collection are excluded; baseline, mutant and restored builds still have to satisfy every assertion and hash check.
 
