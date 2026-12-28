@@ -50,7 +50,7 @@ test.describe('Python Challenge, this lab', () => {
     await expect(received).toContainText('sign_as_R');
     await expect(received).toHaveAttribute('tabindex', '0');
     await page.locator('#student-python-reference summary').click();
-    await expect(page.locator('#student-python-reference')).toContainText('predict(scenario) returns a list of 8 answers');
+    await expect(page.locator('#student-python-reference')).toContainText('predict(scenario) returns a list of 8 texts');
   });
 
   test('the strip ends with the Challenge', async ({ page }) => {
